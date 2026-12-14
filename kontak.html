@@ -17,7 +17,37 @@
 </div>
 <img class="contact-food" src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=85" alt="Camilan Lokarasa">
 <div class="map-panel"><h2>Lokasi kami</h2><p>Jl. Merak No.11, Pekanbaru</p><iframe title="Peta lokasi Lokarasa" src="https://www.google.com/maps?q=Jl.%20Merak%20No.11%20Pekanbaru&output=embed" loading="lazy"></iframe></div>
-<div class="feedback-panel"><h2>Kirim Pesan</h2><p>Untuk kritik, saran, atau pertanyaan, hubungi kami melalui WhatsApp.</p><a class="button button-orange" href="https://wa.me/62817735210?text=Halo%20Lokarasa%2C%20saya%20ingin%20bertanya." target="_blank" rel="noopener">Kirim pesan via WhatsApp</a></div>
+<div class="feedback-panel">
+    <h2>Kirim Pesan</h2>
+    <p> Ada pertanyaan, kritik, atau saran? Kami senang mendengarnya!</p>
+
+    <form id="messageForm" class="message-form">
+
+        <label for="nama">Nama</label>
+        <input type="text" id="nama" placeholder="Nama kamu" required>
+
+        <label for="nomor">Nomor WhatsApp</label>
+        <input type="tel" id="nomor" placeholder="08xxxxxxxxxx" required>
+
+        <label>Subjek Pesan</label>
+        <select id="subjek" required>
+            <option value="">Pilih subjek pesan</option>
+            <option value="Pertanyaan">Pertanyaan</option>
+            <option value="Kritik">Kritik</option>
+            <option value="Saran">Saran</option>
+            <option value="Pemesanan">Pemesanan</option>
+            <option value="Lainnya">Lainnya</option>
+        </select>
+
+        <label for="pesan">Pesan</label>
+        <textarea id="pesan" rows="4" placeholder="Tuliskan pesan kamu di sini..." required></textarea>
+
+        <button type="submit" class="button button-orange">
+            ✉ Kirim Pesan
+        </button>
+
+    </form>
+</div>
 </section>
 </main>
 <footer class="site-footer"><a class="footer-logo" href="index.html"><span>✿</span><small>Setiap Momen, Ada Rasanya</small></a><div><h3>Menu</h3><a href="index.html">Beranda</a><a href="menu.html">Menu</a><a href="tentang.html">Tentang Kami</a><a href="kontak.html">Kontak</a></div><div><h3>Hubungi Kami</h3><p>☎ 0817735210</p><p>⌖ Jl. Merak No.11</p><p>◎ lokarasa.pku</p></div></footer>
