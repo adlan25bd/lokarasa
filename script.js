@@ -42,7 +42,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Subjek: " + subjek + "\n" +
             "Pesan: " + pesan;
 
-        const nomorAdmin = "62817735210";
+        const nomorAdmin = "62817732510";
         const url = "https://wa.me/" + nomorAdmin +
             "?text=" + encodeURIComponent(isiPesan);
 
