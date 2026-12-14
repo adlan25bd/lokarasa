@@ -181,118 +181,52 @@
     bottom: auto;
     margin: 30px auto 20px;
   }
- /* FORM KIRIM PESAN LOKARASA */
+ /* FORM KIRIM PESAN */
+
+.feedback-panel {
+    width: 100%;
+    min-width: 0;
+}
 
 .message-form {
-    display: flex;
-    flex-direction: column;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch;
     gap: 10px;
-    margin-top: 20px;
+    width: 100%;
 }
 
 .message-form label {
+    display: block;
     font-weight: 700;
-    color: var(--green);
-    margin-top: 8px;
+    margin-top: 10px;
 }
 
 .message-form input,
 .message-form select,
 .message-form textarea {
+    display: block;
     width: 100%;
-    padding: 14px 16px;
-    border: 1.5px solid #d8d8d8;
+    padding: 14px;
+    border: 1px solid #ccc;
     border-radius: 13px;
     background: #fffdf8;
-    color: var(--ink);
     font-family: inherit;
     font-size: 15px;
-    outline: none;
-    transition: .2s;
-}
-
-.message-form input:focus,
-.message-form select:focus,
-.message-form textarea:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(0,75,55,.10);
 }
 
 .message-form textarea {
-    resize: vertical;
     min-height: 110px;
+    resize: vertical;
 }
 
 .message-form button {
+    width: 100%;
     margin-top: 15px;
-    width: 100%;
-    padding: 15px;
-    font-size: 16px;
-    background: var(--green);
+    background: #004b37;
     color: white;
-    border-radius: 14px;
-}
-
-.message-form button:hover {
-    background: var(--leaf);
-}
-/* FORM KIRIM PESAN LOKARASA */
-
-.message-form {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    margin-top: 20px;
-}
-
-.message-form label {
-    font-weight: 700;
-    color: var(--green);
-    margin-top: 8px;
-}
-
-.message-form input,
-.message-form select,
-.message-form textarea {
-    width: 100%;
-    padding: 14px 16px;
-    border: 1.5px solid #d8d8d8;
-    border-radius: 13px;
-    background: #fffdf8;
-    color: var(--ink);
-    font-family: inherit;
-    font-size: 15px;
-    outline: none;
-    transition: .2s;
-}
-
-.message-form input:focus,
-.message-form select:focus,
-.message-form textarea:focus {
-    border-color: var(--green);
-    box-shadow: 0 0 0 3px rgba(0,75,55,.10);
-}
-
-.message-form textarea {
-    resize: vertical;
-    min-height: 110px;
-}
-
-.message-form button {
-    margin-top: 15px;
-    width: 100%;
     padding: 15px;
-    font-size: 16px;
-    background: var(--green);
-    color: white;
+    border: none;
     border-radius: 14px;
-}
-
-.message-form button:hover {
-    background: var(--leaf);
-}
-
-  .hero::after {
-    height: 35px;
-  }
+    cursor: pointer;
 }
