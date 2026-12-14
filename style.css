@@ -181,52 +181,35 @@
     bottom: auto;
     margin: 30px auto 20px;
   }
- /* FORM KIRIM PESAN */
+/* FORM KIRIM PESAN */
 
-.feedback-panel {
-    width: 100%;
-    min-width: 0;
+#messageForm {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) !important;
+    width: 100% !important;
+    gap: 12px !important;
 }
 
-.message-form {
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: stretch;
-    gap: 10px;
-    width: 100%;
+#messageForm label {
+    display: block !important;
+    width: 100% !important;
+    margin: 8px 0 0 !important;
 }
 
-.message-form label {
-    display: block;
-    font-weight: 700;
-    margin-top: 10px;
-}
-
-.message-form input,
-.message-form select,
-.message-form textarea {
-    display: block;
-    width: 100%;
-    padding: 14px;
+#messageForm input,
+#messageForm select,
+#messageForm textarea {
+    display: block !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 14px !important;
     border: 1px solid #ccc;
     border-radius: 13px;
-    background: #fffdf8;
-    font-family: inherit;
     font-size: 15px;
 }
 
-.message-form textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.message-form button {
-    width: 100%;
-    margin-top: 15px;
-    background: #004b37;
-    color: white;
-    padding: 15px;
-    border: none;
-    border-radius: 14px;
-    cursor: pointer;
+#messageForm button {
+    display: block !important;
+    width: 100% !important;
+    margin-top: 12px;
 }
