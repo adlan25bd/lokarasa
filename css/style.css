@@ -1,1 +1,1353 @@
+/* ==========================================================================
+   LOKARASA - Website Kuliner Lokal (Canva Design Replica for GitHub Pages)
+   ========================================================================== */
 
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,800;1,700&family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Rubik+Bubbles&display=swap');
+
+:root {
+  --dark-green: #08482c;
+  --mid-green: #145b23;
+  --olive-green: #386a31;
+  --gold: #f5b915;
+  --gold-bright: #f7c31c;
+  --orange-btn: #ff6b00;
+  --orange-btn-hover: #e55e00;
+  --cream-bg: #f3efe6;
+  --cream-card: #ece6d9;
+  --white: #ffffff;
+  --text-dark: #10492e;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: var(--cream-bg);
+  color: var(--text-dark);
+  overflow-x: hidden;
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Subtle organic culinary line-art pattern matching the Canva cream canvas */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.28;
+  pointer-events: none;
+  background-color: #f4f0e6;
+  background-image: url("data:image/svg+xml,%3Csvg width='260' height='260' viewBox='0 0 260 260' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23d4cbb8' stroke-width='1.5' stroke-linecap='round'%3E%3Cpath d='M35 45c12-15 32-15 44 0-12 15-32 15-44 0z'/%3E%3Cpath d='M35 45h44'/%3E%3Ccircle cx='145' cy='55' r='18'/%3E%3Ccircle cx='145' cy='55' r='8'/%3E%3Cpath d='M205 35c15 8 20 26 10 40-15-8-20-26-10-40z'/%3E%3Cpath d='M55 140c0-18 28-18 28 0v18H55v-18z'/%3E%3Cpath d='M48 158h42'/%3E%3Cpath d='M135 145c10-12 28-8 34 6-10 12-28 8-34-6z'/%3E%3Cpath d='M215 135c-10 15-10 35 0 50 10-15 10-35 0-50z'/%3E%3Cpath d='M40 220c18-10 38-4 46 12-18 10-38 4-46-12z'/%3E%3Ccircle cx='155' cy='218' r='15'/%3E%3Cpath d='M145 218h20M155 208v20'/%3E%3Cpath d='M208 210c12-10 28-6 34 8-12 10-28 6-34-8z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 260px 260px;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ==========================================================================
+   FLOATING NAVBAR (Exact Canva Pill Design)
+   ========================================================================== */
+.navbar-wrapper {
+  width: 100%;
+  padding: 20px 24px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 18px;
+  position: relative;
+  z-index: 100;
+}
+
+.navbar-wrapper--hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.nav-circle-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--dark-green);
+  border: 2px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+  flex-shrink: 0;
+  transition: transform 0.25s ease;
+}
+
+.nav-circle-logo:hover {
+  transform: scale(1.06);
+}
+
+.nav-circle-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.nav-pill {
+  background-color: var(--dark-green);
+  border-radius: 999px;
+  padding: 8px 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+  box-shadow: 0 6px 18px rgba(8, 72, 44, 0.25);
+  position: relative;
+}
+
+.nav-link {
+  color: var(--gold);
+  font-weight: 600;
+  font-size: 0.98rem;
+  letter-spacing: 0.2px;
+  padding: 4px 2px;
+  position: relative;
+  transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+  color: #ffe07d;
+  transform: translateY(-1px);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 2.5px;
+  background-color: var(--gold);
+  border-radius: 2px;
+}
+
+/* Custom 3D Stacked Retro Logo matching Canva Navbar & Footer */
+.brand-wordmark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: -14px 6px;
+  transition: transform 0.25s ease;
+}
+
+.brand-wordmark:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+.brand-wordmark img {
+  height: 54px;
+  width: auto;
+  filter: drop-shadow(0 3px 4px rgba(0, 0, 0, 0.35));
+}
+
+/* Mobile Nav Toggle */
+.mobile-menu-btn {
+  display: none;
+  background: var(--dark-green);
+  color: var(--gold);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  width: 42px;
+  height: 42px;
+  font-size: 1.25rem;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   DECORATIVE BLURRED BASIL LEAVES (Canva Floating Accent)
+   ========================================================================== */
+.leaf-decor {
+  position: absolute;
+  pointer-events: none;
+  z-index: 4;
+  filter: blur(2.5px);
+  opacity: 0.92;
+}
+
+.leaf-decor--sharp {
+  filter: blur(0.4px);
+}
+
+/* ==========================================================================
+   PAGE 1: BERANDA (HOME)
+   ========================================================================== */
+.hero-beranda {
+  position: relative;
+  background: radial-gradient(circle at 75% 45%, #3c8329 0%, #155c24 52%, #074427 100%);
+  padding: 135px 6% 110px;
+  color: var(--white);
+  overflow: hidden;
+}
+
+/* Diagonal Golden Yellow Ribbon behind Hero Plate */
+.hero-beranda::after {
+  content: "";
+  position: absolute;
+  right: -5%;
+  bottom: -35px;
+  width: 68%;
+  height: 195px;
+  background: linear-gradient(90deg, #e7a612 0%, #f7be16 100%);
+  transform: rotate(-11deg);
+  z-index: 1;
+}
+
+.hero-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 32px;
+  position: relative;
+  z-index: 3;
+}
+
+.hero-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5.2vw, 4.45rem);
+  font-weight: 800;
+  line-height: 1.08;
+  color: var(--white);
+  margin-bottom: 18px;
+}
+
+.hero-title .accent-italic {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 700;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 500;
+  max-width: 470px;
+  margin-bottom: 28px;
+}
+
+.btn-hero-menu {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background-color: var(--gold);
+  color: var(--white);
+  font-weight: 600;
+  font-size: 0.98rem;
+  padding: 10px 26px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.22);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-hero-menu:hover {
+  background-color: #e0a60c;
+  transform: translateY(-2px);
+}
+
+.hero-plate-wrap {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 3;
+}
+
+.hero-plate-circle {
+  width: clamp(310px, 38vw, 490px);
+  height: clamp(310px, 38vw, 490px);
+  border-radius: 50%;
+  overflow: hidden;
+  border: 12px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.35);
+  background: #eae4d7;
+  position: relative;
+}
+
+.hero-plate-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+  transform: scale(1.14);
+}
+
+/* Scalloped Cream Wave Divider at Bottom of Hero */
+.scallop-divider {
+  position: relative;
+  width: 100%;
+  height: 44px;
+  margin-top: -32px;
+  z-index: 5;
+  background-image: radial-gradient(circle at 50% 100%, var(--cream-bg) 36px, transparent 37px);
+  background-size: 92px 44px;
+  background-repeat: repeat-x;
+}
+
+/* Features Banner Box */
+.section-container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 44px 24px;
+  position: relative;
+}
+
+.features-card {
+  background: linear-gradient(180deg, #1b6523 0%, #0d4b23 100%);
+  border-radius: 42px;
+  padding: 40px 36px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  text-align: center;
+  color: var(--white);
+  box-shadow: 0 14px 30px rgba(8, 72, 44, 0.16);
+}
+
+.feature-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.starburst-badge {
+  width: 112px;
+  height: 112px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.starburst-badge svg.burst-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--gold);
+}
+
+.starburst-badge svg.burst-icon {
+  position: relative;
+  z-index: 2;
+  width: 48px;
+  height: 48px;
+  stroke: var(--white);
+  fill: none;
+  stroke-width: 2.2;
+}
+
+.feature-item p {
+  font-weight: 700;
+  font-size: 1.05rem;
+  line-height: 1.35;
+  max-width: 230px;
+}
+
+/* Olive Pill Section Title ("Kesukaan Pelanggan", "Apa Kata Pelanggan?") */
+.section-pill-heading-wrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 38px;
+}
+
+.section-pill-heading {
+  background-color: var(--olive-green);
+  color: var(--white);
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+  font-weight: 700;
+  padding: 8px 54px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(56, 106, 49, 0.22);
+  text-align: center;
+}
+
+.section-pill-heading--dark {
+  background-color: var(--dark-green);
+}
+
+/* Diagonal Yellow Band Behind Kesukaan Pelanggan Cards */
+.kesukaan-section {
+  position: relative;
+  padding: 36px 0 64px;
+}
+
+.kesukaan-section::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: 24px;
+  height: 185px;
+  background: linear-gradient(90deg, #f6be16 0%, #e5a410 100%);
+  transform: rotate(-4.5deg);
+  z-index: 0;
+}
+
+/* ==========================================================================
+   MENU PRODUCT CARDS (Shared between Beranda & Menu Page)
+   ========================================================================== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  position: relative;
+  z-index: 2;
+}
+
+.menu-card {
+  background-color: var(--dark-green);
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 12px 26px rgba(0, 0, 0, 0.18);
+  transition: transform 0.28s ease, box-shadow 0.28s ease;
+}
+
+.menu-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 34px rgba(0, 0, 0, 0.24);
+}
+
+.menu-card-img-wrap {
+  width: 100%;
+  height: 235px;
+  background-color: var(--white);
+  border-bottom-left-radius: 24px;
+  border-bottom-right-radius: 24px;
+  overflow: hidden;
+}
+
+.menu-card-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.menu-card:hover .menu-card-img-wrap img {
+  transform: scale(1.05);
+}
+
+.menu-card-body {
+  padding: 18px 20px 22px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.menu-card-title {
+  color: var(--gold);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.menu-card-desc {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.menu-card-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.menu-card-price {
+  color: var(--gold);
+  font-size: 1.45rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.btn-pesan {
+  align-self: flex-end;
+  background-color: var(--orange-btn);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 0.88rem;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(255, 107, 0, 0.35);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.btn-pesan:hover {
+  background-color: var(--orange-btn-hover);
+  transform: scale(1.04);
+}
+
+/* ==========================================================================
+   TESTIMONIALS ("Apa Kata Pelanggan?")
+   ========================================================================== */
+.testimonials-section {
+  position: relative;
+  padding: 48px 0 84px;
+}
+
+.testimonials-section::after {
+  content: "";
+  position: absolute;
+  left: -5%;
+  right: -5%;
+  bottom: -24px;
+  height: 120px;
+  background: linear-gradient(90deg, #f5bd16 0%, #e4a10f 100%);
+  clip-path: polygon(0 15%, 36% 72%, 100% 0, 100% 100%, 0 100%);
+  z-index: 0;
+}
+
+.testimonials-grid {
+  max-width: 780px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+  position: relative;
+  z-index: 2;
+}
+
+.testimonial-card {
+  background-color: var(--dark-green);
+  color: var(--white);
+  border-radius: 22px;
+  padding: 24px 26px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.16);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.testimonial-card--wide {
+  grid-column: 1 / -1;
+  max-width: 560px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.testimonial-quote {
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.52;
+}
+
+.testimonial-author {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+/* ==========================================================================
+   PAGE 2: MENU PAGE
+   ========================================================================== */
+.menu-hero-banner {
+  background: linear-gradient(135deg, #1b6923 0%, #094927 100%);
+  border-radius: 28px;
+  padding: 44px 40px;
+  text-align: center;
+  max-width: 920px;
+  margin: 12px auto 36px;
+  box-shadow: 0 14px 30px rgba(8, 72, 44, 0.18);
+  position: relative;
+}
+
+.menu-hero-banner h1 {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: clamp(2rem, 4vw, 3.1rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 16px;
+}
+
+.menu-hero-banner p {
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.5;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.category-pills-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  margin-bottom: 28px;
+}
+
+.category-pill-btn {
+  background-color: var(--white);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 1.12rem;
+  padding: 11px 24px;
+  border-radius: 999px;
+  border: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.category-pill-btn:hover,
+.category-pill-btn.active {
+  background-color: var(--dark-green);
+  color: var(--gold);
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   PAGE 3: TENTANG KAMI (ABOUT US)
+   ========================================================================== */
+.about-header-box {
+  background: linear-gradient(135deg, #196422 0%, #094827 100%);
+  border-radius: 28px;
+  padding: 36px 44px;
+  max-width: 880px;
+  margin: 12px auto 44px;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 14px 28px rgba(8, 72, 44, 0.18);
+}
+
+.about-header-kicker {
+  color: var(--white);
+  font-weight: 800;
+  font-size: clamp(1rem, 2vw, 1.35rem);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: -8px;
+  margin-left: 110px;
+}
+
+.about-header-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: clamp(3.1rem, 6.5vw, 5.2rem);
+  font-weight: 800;
+  line-height: 1;
+}
+
+/* Golden Scalloped Story Band */
+.story-band-wrapper {
+  position: relative;
+  margin: 24px 0 56px;
+}
+
+.gold-scallop-top,
+.gold-scallop-bottom {
+  width: 100%;
+  height: 28px;
+  background-repeat: repeat-x;
+  background-size: 74px 28px;
+}
+
+.gold-scallop-top {
+  background-image: radial-gradient(circle at 50% 100%, #f6be24 31px, transparent 32px);
+}
+
+.gold-scallop-bottom {
+  background-image: radial-gradient(circle at 50% 0%, #f6be24 31px, transparent 32px);
+}
+
+.story-band {
+  background: linear-gradient(135deg, #165e22 0%, #0c4d25 100%);
+  padding: 48px 6%;
+  color: var(--white);
+}
+
+.story-band-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 40px;
+}
+
+.story-band h2 {
+  font-size: clamp(1.7rem, 3vw, 2.35rem);
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.story-band p {
+  font-size: 1.08rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.95);
+}
+
+.story-photo-card {
+  border-radius: 26px;
+  overflow: hidden;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.28);
+  aspect-ratio: 1 / 1;
+}
+
+.story-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Team Section ("Ada Kami di Balik Setiap Sajian") */
+.team-section-title {
+  font-family: 'Playfair Display', serif;
+  color: var(--gold);
+  font-size: clamp(2.1rem, 4.2vw, 3.3rem);
+  font-weight: 800;
+  text-align: center;
+  margin-bottom: 44px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 42px 32px;
+  max-width: 1060px;
+  margin: 0 auto 64px;
+}
+
+.team-card {
+  background: linear-gradient(180deg, #1b6523 0%, #0d4c23 100%);
+  border-radius: 26px;
+  padding-bottom: 22px;
+  text-align: center;
+  box-shadow: 0 12px 26px rgba(8, 72, 44, 0.18);
+  position: relative;
+  margin-top: 24px;
+  transition: transform 0.25s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-6px);
+}
+
+.team-photo-box {
+  background-color: #e6ebe8;
+  border-radius: 22px;
+  height: 225px;
+  margin: 0 12px 18px;
+  overflow: visible;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.team-photo-box img {
+  width: 100%;
+  height: 252px;
+  object-fit: cover;
+  object-position: center 15%;
+  border-radius: 22px;
+  margin-top: -27px;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.08);
+}
+
+.team-name {
+  color: var(--white);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+/* Bottom CTA Banner on Tentang Kami */
+.about-cta-banner {
+  background-color: var(--dark-green);
+  padding: 44px 24px;
+  text-align: center;
+  color: var(--white);
+  margin-top: auto;
+}
+
+.about-cta-banner h3 {
+  font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.about-cta-banner p {
+  font-style: italic;
+  font-size: 1.02rem;
+  max-width: 620px;
+  margin: 0 auto 22px;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.btn-belanja {
+  display: inline-block;
+  background-color: var(--gold);
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1.05rem;
+  padding: 10px 32px;
+  border-radius: 999px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.btn-belanja:hover {
+  background-color: #e2a70d;
+  transform: translateY(-2px);
+}
+
+/* ==========================================================================
+   PAGE 4: KONTAK PAGE
+   ========================================================================== */
+.kontak-hero {
+  max-width: 1120px;
+  margin: 8px auto 32px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 28px;
+}
+
+.kontak-hero-img {
+  max-width: 390px;
+  margin: 0 auto;
+  filter: drop-shadow(0 16px 26px rgba(0, 0, 0, 0.18));
+}
+
+.kontak-hero-text {
+  text-align: center;
+}
+
+.kontak-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.8rem, 5.2vw, 4.3rem);
+  font-weight: 800;
+  color: var(--gold);
+  -webkit-text-stroke: 1.5px #9b6b00;
+  text-shadow: 2px 3px 0px #8f6200;
+  margin-bottom: 10px;
+}
+
+.kontak-subtitle {
+  color: var(--dark-green);
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 12px;
+}
+
+.kontak-helper {
+  color: rgba(16, 73, 46, 0.65);
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Temukan Kami + Samosa Feature Row */
+.kontak-social-row {
+  max-width: 1120px;
+  margin: 0 auto 48px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.temukan-card {
+  background-color: var(--white);
+  border-radius: 28px;
+  padding: 32px 30px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+  position: relative;
+}
+
+.temukan-pill-wrap {
+  position: relative;
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+.temukan-pill {
+  background-color: var(--dark-green);
+  color: var(--white);
+  font-size: clamp(1.6rem, 2.8vw, 2.25rem);
+  font-weight: 700;
+  padding: 8px 34px;
+  border-radius: 999px;
+}
+
+.temukan-burst-lines {
+  position: absolute;
+  top: -26px;
+  right: -34px;
+  width: 48px;
+  height: 48px;
+}
+
+.temukan-desc {
+  color: var(--dark-green);
+  font-weight: 700;
+  font-size: 0.96rem;
+  text-align: center;
+  margin-bottom: 20px;
+  line-height: 1.45;
+}
+
+.social-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.social-item-btn {
+  background-color: var(--cream-card);
+  border-radius: 16px;
+  padding: 12px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.social-item-btn:hover {
+  transform: translateX(4px);
+  background-color: #e3dac7;
+}
+
+.social-item-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.social-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.social-handle {
+  color: var(--dark-green);
+  font-size: 1.45rem;
+  font-weight: 700;
+}
+
+.social-arrow {
+  color: var(--dark-green);
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+
+.kontak-food-card {
+  border-radius: 28px;
+  overflow: hidden;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.14);
+  height: 465px;
+}
+
+.kontak-food-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Map & Kirim Pesan Row */
+.kontak-bottom-row {
+  max-width: 1120px;
+  margin: 0 auto 64px;
+  padding: 0 24px;
+  display: grid;
+  grid-template-columns: 1.25fr 0.85fr;
+  gap: 32px;
+  align-items: start;
+}
+
+.map-card {
+  background-color: var(--white);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+  position: relative;
+  height: 420px;
+}
+
+.map-card iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.kirim-pesan-card {
+  background-color: var(--white);
+  border-radius: 26px;
+  padding: 26px 22px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+}
+
+.kirim-pill-header {
+  background-color: var(--dark-green);
+  color: var(--white);
+  font-size: 1.45rem;
+  font-weight: 700;
+  padding: 8px 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.feedback-form-box {
+  border: 1px solid #e2e5e9;
+  border-top: 6px solid #4a5568;
+  border-radius: 12px;
+  padding: 18px 16px;
+}
+
+.feedback-form-box h3 {
+  font-size: 1.2rem;
+  color: #202124;
+  margin-bottom: 6px;
+}
+
+.feedback-form-box p {
+  font-size: 0.78rem;
+  color: #5f6368;
+  margin-bottom: 14px;
+  line-height: 1.4;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #202124;
+  margin-bottom: 6px;
+}
+
+.form-group label span {
+  color: #d93025;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1.5px solid #dadce0;
+  padding: 8px 4px;
+  font-family: inherit;
+  font-size: 0.88rem;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-bottom-color: var(--dark-green);
+}
+
+.btn-submit-feedback {
+  width: 100%;
+  background-color: var(--dark-green);
+  color: var(--gold);
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 10px 18px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background-color 0.2s ease;
+}
+
+.btn-submit-feedback:hover {
+  background-color: var(--mid-green);
+}
+
+/* ==========================================================================
+   SHARED FOOTER (Exact Canva Dark Green Footer)
+   ========================================================================== */
+.site-footer {
+  background-color: var(--dark-green);
+  color: var(--white);
+  padding: 40px 6% 36px;
+  margin-top: auto;
+}
+
+.footer-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1.1fr 1fr 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.footer-logo-ring {
+  width: 112px;
+  height: 112px;
+  border-radius: 50%;
+  border: 4px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px;
+  background-color: var(--dark-green);
+}
+
+.footer-logo-ring img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.footer-tagline {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.footer-menu h4 {
+  font-size: 1.35rem;
+  font-weight: 500;
+  margin-bottom: 12px;
+}
+
+.footer-menu ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-menu a {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.9);
+  transition: color 0.2s ease;
+}
+
+.footer-menu a:hover {
+  color: var(--gold);
+}
+
+.footer-contact {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  justify-self: end;
+}
+
+.footer-contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.footer-contact-item svg {
+  width: 20px;
+  height: 20px;
+  fill: var(--white);
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   WHATSAPP ORDER MODAL (Interactive "pesan sekarang")
+   ========================================================================== */
+.order-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 999;
+}
+
+.order-modal-backdrop.open {
+  display: flex;
+}
+
+.order-modal {
+  background: var(--cream-bg);
+  border: 3px solid var(--dark-green);
+  border-radius: 26px;
+  max-width: 440px;
+  width: 100%;
+  padding: 28px 24px;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, 0.3);
+  position: relative;
+}
+
+.order-modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: var(--dark-green);
+  color: var(--gold);
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.order-modal h3 {
+  color: var(--dark-green);
+  font-size: 1.35rem;
+  margin-bottom: 6px;
+}
+
+.order-modal .selected-item-badge {
+  background: var(--dark-green);
+  color: var(--gold);
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight: 700;
+  margin: 12px 0 16px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.order-modal input,
+.order-modal textarea {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1.5px solid #c5beae;
+  margin-bottom: 12px;
+  font-family: inherit;
+  font-size: 0.92rem;
+}
+
+.btn-wa-send {
+  width: 100%;
+  background: #25d366;
+  color: var(--white);
+  font-weight: 700;
+  font-size: 1rem;
+  padding: 12px;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(37, 211, 102, 0.35);
+}
+
+/* ==========================================================================
+   RESPONSIVE DESIGN
+   ========================================================================== */
+@media (max-width: 960px) {
+  .hero-inner,
+  .story-band-inner,
+  .kontak-hero,
+  .kontak-social-row,
+  .kontak-bottom-row {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .features-card,
+  .menu-grid,
+  .category-pills-row,
+  .team-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-brand {
+    align-items: center;
+  }
+
+  .footer-contact {
+    justify-self: center;
+  }
+}
+
+@media (max-width: 680px) {
+  .nav-pill {
+    gap: 14px;
+    padding: 8px 16px;
+    flex-wrap: wrap;
+  }
+
+  .nav-link {
+    font-size: 0.85rem;
+  }
+
+  .brand-wordmark img {
+    height: 40px;
+  }
+
+  .features-card,
+  .menu-grid,
+  .category-pills-row,
+  .team-grid,
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+  }
+}
