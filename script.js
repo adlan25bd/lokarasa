@@ -22,3 +22,30 @@ filterButtons.forEach((button) => {
     });
   });
 });
+document.addEventListener("DOMContentLoaded", function () {
+    const form = document.getElementById("messageForm");
+
+    if (!form) return;
+
+    form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const nama = document.getElementById("nama").value;
+        const nomor = document.getElementById("nomor").value;
+        const subjek = document.getElementById("subjek").value;
+        const pesan = document.getElementById("pesan").value;
+
+        const isiPesan =
+            "Halo Lokarasa!\n\n" +
+            "Nama: " + nama + "\n" +
+            "Nomor WhatsApp: " + nomor + "\n" +
+            "Subjek: " + subjek + "\n" +
+            "Pesan: " + pesan;
+
+        const nomorAdmin = "62817735210";
+        const url = "https://wa.me/" + nomorAdmin +
+            "?text=" + encodeURIComponent(isiPesan);
+
+        window.open(url, "_blank");
+    });
+});
