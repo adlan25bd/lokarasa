@@ -2,7 +2,7 @@
    LOKARASA - Interactive Features & Google Analytics Event Tracking
    ========================================================================== */
 
-const WHATSAPP_NUMBER = "62817735210"; // Nomor WhatsApp Lokarasa (0817735210)
+const WHATSAPP_NUMBER = "62817732510"; // Nomor WhatsApp Lokarasa (0817732510)
 
 // Helper aman untuk mengirim event ke Google Analytics (gtag)
 function trackGAEvent(eventName, params = {}) {
